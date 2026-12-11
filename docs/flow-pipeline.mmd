@@ -1,0 +1,7 @@
+flowchart LR
+  A["SEC filing index, daily prices, dividends (sha256 pinned)"] --> B["Original 13D and 13G filings, 2001–Aug 2026; first per company per year"]
+  B --> C["Day 0 = filing date, next day if after 4 pm ET"]
+  C --> D["Daily returns minus SPY, days −20 to +60"]
+  D --> E["Announcement −1..+1; drift +2..+60; run-up −20..−2"]
+  E --> F["Monthly means, t-stats; 13D vs 13G; two halves"]
+  F --> G["Verdict: four tests fixed in advance"]
